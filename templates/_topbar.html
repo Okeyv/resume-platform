@@ -2,6 +2,9 @@
   <div class="container topbar__in">
     {% include '_logo.html' %}
     {% if user.is_authenticated %}
+      <nav class="topbar__nav" aria-label="Основная навигация">
+        <a href="{% url 'profile' %}" class="{% if '/profile/' in request.path %}is-active{% endif %}">Профиль</a>
+      </nav>
       <form method="post" action="{% url 'logout' %}" class="topbar__right">
         {% csrf_token %}
         <button type="submit" class="topbar__logout">Выйти</button>
