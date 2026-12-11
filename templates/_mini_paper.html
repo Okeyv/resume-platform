@@ -1,0 +1,23 @@
+{# Условный листок резюме для иллюстраций. kind = classic | modern #}
+{% if kind == 'modern' %}
+<div class="mini mini--modern" aria-hidden="true">
+  <div class="mini__head"><i class="w60 white"></i><i class="w40 pale"></i></div>
+  <div class="mini__body">
+    <i class="w25 terra"></i>
+    <i class="w90"></i>
+    <i class="w70"></i>
+    <div class="mini__pills"><b></b><b></b><b class="short"></b></div>
+  </div>
+</div>
+{% else %}
+<div class="mini mini--classic" aria-hidden="true">
+  <i class="w55 ink thick"></i>
+  <i class="w30"></i>
+  <hr>
+  <i class="w90"></i>
+  <i class="w80"></i>
+  <hr>
+  <i class="w60"></i>
+  <i class="w75"></i>
+</div>
+{% endif %}

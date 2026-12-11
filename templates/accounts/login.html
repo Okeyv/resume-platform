@@ -1,0 +1,32 @@
+{% extends 'accounts/auth_base.html' %}
+
+{% block title %}Вход — Гардероб резюме{% endblock %}
+
+{% block form_panel %}
+<div class="auth-card">
+  <div class="tabs" role="tablist">
+    <a class="tab is-active" href="{% url 'login' %}">Вход</a>
+    <a class="tab" href="{% url 'register' %}">Регистрация</a>
+  </div>
+  <h1>С возвращением</h1>
+  <p class="muted">Ваш гардероб на месте.</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert--error">{{ form.non_field_errors }}</div>{% endif %}
+    <input type="hidden" name="next" value="{{ next }}">
+
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+      {{ form.username }}
+      {% for e in form.username.errors %}<small class="err">{{ e }}</small>{% endfor %}
+    </div>
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">Пароль</label>
+      {{ form.password }}
+      {% for e in form.password.errors %}<small class="err">{{ e }}</small>{% endfor %}
+    </div>
+    <button type="submit" class="btn btn--terra btn--block btn--lg">Войти</button>
+  </form>
+</div>
+{% endblock %}

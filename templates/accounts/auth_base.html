@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block body_class %}is-auth{% endblock %}
+
+{% block shell %}
+<div class="auth">
+  <aside class="auth__side">
+    {% include '_logo.html' %}
+    <div class="auth__art" aria-hidden="true">
+      <div class="rack rack--two">
+        <div class="rack__rail"></div>
+        <div class="rack__item">
+          {% include '_hanger.html' %}
+          <div class="rack__card">{% include '_mini_paper.html' with kind='classic' %}</div>
+        </div>
+        <div class="rack__item">
+          {% include '_hanger.html' %}
+          <div class="rack__card">{% include '_mini_paper.html' with kind='modern' %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth__pitch">
+      <h2>Новая вещь в шкафу — сразу <em>для любого образа</em></h2>
+      <ul class="ticks">
+        <li>Профиль заполняется один раз</li>
+        <li>Несколько резюме из одних данных</li>
+        <li>Ваши записи видите только вы</li>
+      </ul>
+    </div>
+  </aside>
+  <section class="auth__main">
+    {% include '_messages.html' %}
+    {% block form_panel %}{% endblock %}
+  </section>
+</div>
+{% endblock %}
