@@ -1,8 +1,13 @@
+from collections import Counter
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
+
+from resumes.models import Resume, ResumeItem
+from resumes.services import resume_summary
 
 from .forms import (
     AchievementForm,
@@ -94,6 +99,34 @@ def profile_stats(profile):
     ]
 
 
+def resume_links(user):
+    """Короткий список резюме для правой колонки на странице профиля."""
+    rows = []
+    for resume in Resume.objects.filter(user=user):
+        included = resume_summary(resume)['included']
+        label = resume.get_template_display()
+        rows.append({
+            'resume': resume,
+            'template': resume.template,
+            'meta': f"{label} · {included} {plural(included, 'пункт', 'пункта', 'пунктов')}",
+        })
+    return rows
+
+
+def attach_usage(user, item_type, objects):
+    """Каждой записи добавляет used_in: в скольких резюме она сейчас показана."""
+    visible = Counter(
+        ResumeItem.objects.filter(
+            resume__user=user, item_type=item_type, is_visible=True,
+            item_id__in=[o.pk for o in objects],
+        ).values_list('item_id', flat=True)
+    )
+    has_resumes = Resume.objects.filter(user=user).exists()
+    for obj in objects:
+        obj.used_in = visible.get(obj.pk, 0)
+        obj.has_resumes = has_resumes
+
+
 # ----------------------------------------------------------------- основное
 
 @login_required
@@ -111,7 +144,7 @@ def profile_basic(request):
         form=form,
         stats=profile_stats(profile),
         hero_sub=hero_sub or 'Заполните основное — это шапка каждого резюме',
-        resumes=[],
+        resumes=resume_links(request.user),
     ))
 
 
@@ -120,6 +153,7 @@ def profile_basic(request):
 def _experience_page(request, selected_pk=None):
     profile = request.user.profile
     objects = list(Experience.objects.filter(profile=profile).prefetch_related('achievements'))
+    attach_usage(request.user, 'experience', objects)
     for obj in objects:
         n = len(obj.achievements.all())
         obj.ach_label = (
@@ -154,6 +188,7 @@ def item_list(request, kind):
         return _experience_page(request)
     cfg = KINDS[kind]
     objects = list(cfg['model'].objects.filter(profile=request.user.profile))
+    attach_usage(request.user, cfg['resume_type'], objects)
     n = len(objects)
     if kind == 'skills':
         subtitle = f"{n} {plural(n, 'навык', 'навыка', 'навыков')}"

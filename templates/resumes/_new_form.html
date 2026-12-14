@@ -1,0 +1,33 @@
+<h2>Новое резюме</h2>
+<p class="newcard__lead">Начнётся со всех пунктов профиля. Лишнее скроете в редакторе.</p>
+<form method="post" action="{% url 'resume_new' %}" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert--error">{{ form.non_field_errors }}</div>{% endif %}
+
+  <div class="field field--dark">
+    <label for="{{ form.title.id_for_label }}">Название</label>
+    {{ form.title }}
+    {% for e in form.title.errors %}<small class="err err--light">{{ e }}</small>{% endfor %}
+  </div>
+  <div class="field field--dark">
+    <label for="{{ form.target_role.id_for_label }}">Целевая роль</label>
+    {{ form.target_role }}
+    {% for e in form.target_role.errors %}<small class="err err--light">{{ e }}</small>{% endfor %}
+  </div>
+
+  <div class="field field--dark">
+    <span class="label">Шаблон</span>
+    <div class="tpl-pick">
+      {% for t in templates %}
+        <label class="tpl {% if selected_template == t.value %}is-on{% endif %}">
+          <input type="radio" name="template" value="{{ t.value }}" {% if selected_template == t.value %}checked{% endif %}>
+          <span class="tpl__radio" aria-hidden="true"></span>
+          <span class="tpl__text"><b>{{ t.label }}</b><small>{{ t.hint }}</small></span>
+        </label>
+      {% endfor %}
+    </div>
+    {% for e in form.template.errors %}<small class="err err--light">{{ e }}</small>{% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn--terra btn--block">Создать резюме</button>
+</form>

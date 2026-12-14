@@ -32,6 +32,17 @@
 {% endblock %}
 
 {% block aside %}
+<section class="card card--pad">
+  <h3 class="aside__title">Резюме из этого профиля</h3>
+  {% for r in resumes %}
+    <a class="mini-link mini-link--{{ r.template }}" href="{% url 'resume_editor' r.resume.pk %}">
+      <span class="mini-link__thumb mini-link__thumb--{{ r.template }}" aria-hidden="true"></span>
+      <span class="mini-link__text"><b>{{ r.resume.title }}</b><small>{{ r.meta }}</small></span>
+    </a>
+  {% empty %}
+    <p class="muted small">Резюме пока нет. <a href="{% url 'resume_list' %}">Соберите первое</a>.</p>
+  {% endfor %}
+</section>
 <section class="hint">
   <h3>Подсказка</h3>
   <p>Новая запись появится в каждом резюме скрытой. Включите её там, где нужна.</p>

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Новое резюме — Гардероб резюме{% endblock %}
+
+{% block content %}
+<a class="backlink" href="{% url 'resume_list' %}">← Мои резюме</a>
+<div class="newcard newcard--solo">
+  {% include 'resumes/_new_form.html' %}
+</div>
+{% endblock %}

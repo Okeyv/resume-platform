@@ -4,6 +4,7 @@
     {% if user.is_authenticated %}
       <nav class="topbar__nav" aria-label="Основная навигация">
         <a href="{% url 'profile' %}" class="{% if '/profile/' in request.path %}is-active{% endif %}">Профиль</a>
+        <a href="{% url 'resume_list' %}" class="{% if '/resumes/' in request.path %}is-active{% endif %}">Резюме</a>
       </nav>
       <form method="post" action="{% url 'logout' %}" class="topbar__right">
         {% csrf_token %}

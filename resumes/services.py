@@ -18,6 +18,27 @@ SECTIONS = {
     'skill': 'skills',
     'education': 'education',
 }
+SECTION_TITLES = {
+    'experience': 'Опыт',
+    'projects': 'Проекты',
+    'skills': 'Навыки',
+    'education': 'Образование',
+}
+LABELS = {
+    'experience': lambda o: f'{o.position} — {o.company}',
+    'skill': lambda o: o.name,
+    'project': lambda o: o.title,
+    'education': lambda o: o.institution,
+}
+# Вторая строка под названием пункта в редакторе.
+SUBS = {
+    'experience': lambda o: o.period,
+    'skill': lambda o: f'уровень {o.level} из 5',
+    'project': lambda o: o.technologies,
+    'education': lambda o: ' · '.join(x for x in (o.degree, o.years) if x),
+}
+# Только у этих пунктов есть описание, которое можно подменить в резюме.
+OVERRIDABLE = ('experience', 'project')
 
 
 def sync_items(resume, default_visible=False):
@@ -79,3 +100,66 @@ def build_resume_document(resume):
             continue    # запись удалена из профиля
         doc[SECTIONS[item.item_type]].append(serialize(item, obj))
     return doc
+
+
+def editor_sections(resume):
+    """Все пункты резюме — и показанные, и скрытые — сгруппированные по разделам."""
+    profile = resume.user.profile
+    sections = {name: [] for name in SECTION_TITLES}
+    for item in resume.items.all():
+        obj = MODELS[item.item_type].objects.filter(pk=item.item_id, profile=profile).first()
+        if obj is None:
+            continue    # запись удалена из профиля
+        sections[SECTIONS[item.item_type]].append({
+            'item': item,
+            'label': LABELS[item.item_type](obj),
+            'sub': SUBS[item.item_type](obj),
+            'can_override': item.item_type in OVERRIDABLE,
+            'original': getattr(obj, 'description', ''),
+        })
+    return [
+        {
+            'key': name,
+            'title': SECTION_TITLES[name],
+            'rows': rows,
+            'visible': sum(1 for r in rows if r['item'].is_visible),
+            'total': len(rows),
+        }
+        for name, rows in sections.items()
+    ]
+
+
+def resume_summary(resume):
+    """Сколько пунктов включено и из чего (для списка резюме и шапки редактора)."""
+    profile = resume.user.profile
+    existing = {
+        item_type: set(model.objects.filter(profile=profile).values_list('pk', flat=True))
+        for item_type, model in MODELS.items()
+    }
+    counts = {name: 0 for name in SECTION_TITLES}
+    included = 0
+    for item in resume.items.all():
+        if item.item_id not in existing[item.item_type]:
+            continue    # висячая ссылка: запись удалена из профиля
+        if item.is_visible:
+            included += 1
+            counts[SECTIONS[item.item_type]] += 1
+    total = sum(len(ids) for ids in existing.values())
+    percent = round(100 * included / total) if total else 0
+    return {'included': included, 'total': total, 'counts': counts, 'percent': percent}
+
+
+def resume_card(resume):
+    """Данные карточки резюме на странице «Мои резюме»."""
+    summary = resume_summary(resume)
+    counts = [(SECTION_TITLES[key], n) for key, n in summary['counts'].items() if n]
+    return {
+        'resume': resume,
+        'template': resume.template,
+        'template_label': resume.get_template_display(),
+        'role': resume.target_role or resume.user.profile.headline or 'не указана',
+        'counts': counts,
+        'included': summary['included'],
+        'total': summary['total'],
+        'percent': summary['percent'],
+    }
