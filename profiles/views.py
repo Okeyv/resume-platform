@@ -4,14 +4,23 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from .forms import AchievementForm, EducationForm, ExperienceForm, ProfileForm
-from .models import Achievement, Education, Experience
+from .forms import (
+    AchievementForm,
+    EducationForm,
+    ExperienceForm,
+    ProfileForm,
+    ProjectForm,
+    SkillForm,
+)
+from .models import Achievement, Education, Experience, Project, Skill
 from .utils import plural
 
 # Порядок вкладок в боковом меню профиля.
 NAV = [
     ('basic', 'Основное', 'user'),
     ('experience', 'Опыт', 'briefcase'),
+    ('skills', 'Навыки', 'bars'),
+    ('projects', 'Проекты', 'folder'),
     ('education', 'Образование', 'cap'),
 ]
 
@@ -27,6 +36,26 @@ KINDS = {
         'new_title': 'Новое место работы',
         'edit_title': 'Изменить место работы',
         'delete_confirm': 'Удалить это место работы вместе с достижениями?',
+    },
+    'skills': {
+        'model': Skill,
+        'form': SkillForm,
+        'resume_type': 'skill',
+        'title': 'Навыки',
+        'add_label': 'Добавить навык',
+        'new_title': 'Новый навык',
+        'edit_title': 'Изменить навык',
+        'delete_confirm': 'Удалить этот навык?',
+    },
+    'projects': {
+        'model': Project,
+        'form': ProjectForm,
+        'resume_type': 'project',
+        'title': 'Проекты',
+        'add_label': 'Добавить проект',
+        'new_title': 'Новый проект',
+        'edit_title': 'Изменить проект',
+        'delete_confirm': 'Удалить этот проект?',
     },
     'education': {
         'model': Education,

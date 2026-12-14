@@ -293,6 +293,10 @@ select.input { appearance: auto; }
 .item__meta { margin-top: 3px; font-size: 13.5px; color: var(--muted); word-break: break-word; }
 .item__text { margin-top: 8px; font-size: 14.5px; color: var(--text); white-space: pre-line; }
 .item .actions { margin-top: auto; padding-top: 14px; }
+.level { display: flex; align-items: center; gap: 5px; margin-top: 10px; }
+.level small { margin-left: 6px; font-size: 12px; color: var(--muted); }
+.level__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sand-deep); }
+.level__dot.is-on { background: var(--green); }
 .empty {
   border: 2px dashed #cdc3a6; border-radius: 20px; padding: 40px 32px; text-align: center;
   display: grid; justify-items: center; gap: 10px;

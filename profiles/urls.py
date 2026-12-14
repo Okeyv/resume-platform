@@ -5,7 +5,7 @@ from . import views
 
 class KindConverter:
     """Допускает в адресе только четыре раздела профиля."""
-    regex = 'experience|education'
+    regex = 'experience|skills|projects|education'
 
     def to_python(self, value):
         return value

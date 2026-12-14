@@ -2,7 +2,7 @@ import datetime
 
 from django import forms
 
-from .models import Achievement, Education, Experience, Profile
+from .models import Achievement, Education, Experience, Profile, Project, Skill
 
 
 class StyledModelForm(forms.ModelForm):
@@ -66,6 +66,33 @@ class AchievementForm(forms.ModelForm):
                        'maxlength': 300}
             )
         }
+
+
+class SkillForm(StyledModelForm):
+    level = forms.TypedChoiceField(
+        label='Уровень',
+        choices=[(i, f'{i} из 5') for i in range(1, 6)],
+        coerce=int,
+        initial=3,
+    )
+
+    class Meta:
+        model = Skill
+        fields = ['name', 'category', 'level']
+        labels = {'name': 'Название', 'category': 'Категория (необязательно)'}
+
+
+class ProjectForm(StyledModelForm):
+    class Meta:
+        model = Project
+        fields = ['title', 'technologies', 'url', 'description']
+        labels = {
+            'title': 'Название',
+            'technologies': 'Технологии',
+            'url': 'Ссылка',
+            'description': 'Описание',
+        }
+        widgets = {'description': forms.Textarea(attrs={'rows': 4})}
 
 
 class EducationForm(StyledModelForm):
