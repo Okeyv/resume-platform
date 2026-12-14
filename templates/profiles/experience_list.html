@@ -1,0 +1,77 @@
+{% extends 'profiles/layout.html' %}
+
+{% block title %}Опыт — Гардероб резюме{% endblock %}
+
+{% block page_head %}
+<div class="pagehead">
+  <div>
+    <h1>Опыт</h1>
+    <p class="muted">{{ subtitle }}</p>
+  </div>
+  <a class="btn btn--terra" href="{% url 'item_add' 'experience' %}">+ Добавить место работы</a>
+</div>
+{% endblock %}
+
+{% block main %}
+{% if objects %}
+<div class="timeline">
+  {% for o in objects %}
+    <div class="timeline__row">
+      <span class="dot {% if selected and o.pk == selected.pk %}dot--now{% elif forloop.last %}dot--old{% endif %}"></span>
+      <article class="job {% if selected and o.pk == selected.pk %}is-selected{% endif %}">
+        <h2><a href="{% url 'experience_detail' o.pk %}">{{ o.position }}</a></h2>
+        <p class="job__meta"><b>{{ o.company }}</b> · {{ o.period }}</p>
+        {% if o.description %}<p class="job__text">{{ o.description }}</p>{% endif %}
+        <div class="tags">
+          <a class="tag tag--mint" href="{% url 'experience_detail' o.pk %}">{{ o.ach_label }}</a>
+          {% if o.used_in %}
+            <span class="tag tag--gold">в {{ o.used_in }} резюме</span>
+          {% elif o.has_resumes %}
+            <span class="tag">скрыто в резюме</span>
+          {% endif %}
+        </div>
+        {% include 'profiles/_actions.html' with kind='experience' obj=o %}
+      </article>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h2>Здесь пока пусто</h2>
+  <p>Добавьте первое место работы — достижения к нему можно записать сразу после сохранения.</p>
+  <a class="btn btn--terra" href="{% url 'item_add' 'experience' %}">+ Добавить место работы</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block aside %}
+<section class="achv">
+  <p class="eyebrow">Достижения</p>
+  {% if selected %}
+    <h3>{{ selected.position }}, {{ selected.company }}</h3>
+    <ol class="achv__list">
+      {% for a in achievements %}
+        <li>
+          <span class="achv__n">{{ forloop.counter }}</span>
+          <span class="achv__text">{{ a.text }}</span>
+          <form method="post" action="{% url 'achievement_delete' selected.pk a.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="achv__del" title="Удалить достижение" aria-label="Удалить достижение">×</button>
+          </form>
+        </li>
+      {% empty %}
+        <li class="achv__empty">Пока ни одного. Запишите, что сделали и к чему это привело.</li>
+      {% endfor %}
+    </ol>
+    <form method="post" action="{% url 'achievement_add' selected.pk %}">
+      {% csrf_token %}
+      {{ achievement_form.text }}
+      <small class="achv__hint">Одна строка, до 300 символов.</small>
+      <button type="submit" class="btn btn--terra">Добавить</button>
+    </form>
+  {% else %}
+    <h3>Достижения места работы</h3>
+    <p class="achv__empty">Добавьте место работы, и здесь появится список его достижений.</p>
+  {% endif %}
+</section>
+{% endblock %}

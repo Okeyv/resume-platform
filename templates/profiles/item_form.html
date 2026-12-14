@@ -1,0 +1,24 @@
+{% extends 'profiles/layout.html' %}
+
+{% block title %}{{ page_title }} — Гардероб резюме{% endblock %}
+{% block grid_class %}pgrid--2{% endblock %}
+
+{% block main %}
+<section class="card card--pad card--form">
+  <h1 class="card__title">{{ page_title }}</h1>
+  <p class="muted">Запись попадёт в профиль и будет доступна для всех резюме.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert--error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="fgrid">
+      {% for field in form %}{% include 'profiles/_field.html' %}{% endfor %}
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--terra">Сохранить</button>
+      <a class="btn btn--outline" href="{{ cancel_url }}">Отмена</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block aside_wrap %}{% endblock %}
