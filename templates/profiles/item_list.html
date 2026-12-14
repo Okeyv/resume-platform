@@ -1,0 +1,61 @@
+{% extends 'profiles/layout.html' %}
+
+{% block title %}{{ cfg.title }} — Гардероб резюме{% endblock %}
+{% block grid_class %}pgrid--2{% endblock %}
+
+{% block page_head %}
+<div class="pagehead">
+  <div>
+    <h1>{{ cfg.title }}</h1>
+    <p class="muted">{{ subtitle }}</p>
+  </div>
+  <a class="btn btn--terra" href="{% url 'item_add' kind %}">+ {{ cfg.add_label }}</a>
+</div>
+{% endblock %}
+
+{% block main %}
+{% if objects %}
+<div class="cards {% if kind == 'skills' %}cards--skills{% endif %}">
+  {% for o in objects %}
+    <article class="item">
+      {% if kind == 'skills' %}
+        <h2 class="item__name">{{ o.name }}</h2>
+        {% if o.category %}<p class="item__meta">{{ o.category }}</p>{% endif %}
+        <div class="level" title="Уровень {{ o.level }} из 5">
+          {% for i in '12345' %}<span class="level__dot {% if forloop.counter <= o.level %}is-on{% endif %}"></span>{% endfor %}
+          <small>{{ o.level }} из 5</small>
+        </div>
+      {% elif kind == 'projects' %}
+        <h2 class="item__title">{{ o.title }}</h2>
+        {% if o.technologies %}<p class="item__meta">{{ o.technologies }}</p>{% endif %}
+        {% if o.description %}<p class="item__text">{{ o.description }}</p>{% endif %}
+        {% if o.url %}<p class="item__meta"><a href="{{ o.url }}" target="_blank" rel="noopener noreferrer">{{ o.url }}</a></p>{% endif %}
+      {% else %}
+        <h2 class="item__title">{{ o.institution }}</h2>
+        <p class="item__meta">{% if o.degree %}{{ o.degree }} · {% endif %}{{ o.years }}</p>
+      {% endif %}
+      <div class="tags">
+        {% if o.used_in %}
+          <span class="tag tag--gold">в {{ o.used_in }} резюме</span>
+        {% elif o.has_resumes %}
+          <span class="tag">скрыто в резюме</span>
+        {% endif %}
+      </div>
+      {% include 'profiles/_actions.html' with obj=o %}
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h2>Здесь пока пусто</h2>
+  <p>
+    {% if kind == 'skills' %}Добавьте навыки и укажите уровень от 1 до 5.
+    {% elif kind == 'projects' %}Добавьте проекты, которыми не стыдно поделиться.
+    {% else %}Добавьте учебное заведение, чтобы оно появилось в резюме.{% endif %}
+  </p>
+  <a class="btn btn--terra" href="{% url 'item_add' kind %}">+ {{ cfg.add_label }}</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block aside_wrap %}{% endblock %}

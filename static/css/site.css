@@ -244,6 +244,24 @@ select.input { appearance: auto; }
 .hint p { font-size: 14px; line-height: 1.5; }
 .hint--inline { border-radius: 12px; padding: 12px 16px; font-size: 13.5px; margin-top: 14px; }
 
+/* ---------- списки навыков, проектов, образования ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.cards--skills { grid-template-columns: repeat(3, 1fr); }
+.item { background: var(--paper); border-radius: 18px; padding: 20px 22px 22px; display: flex; flex-direction: column; min-width: 0; }
+.item__title { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+.item__name { font-size: 17px; font-weight: 700; }
+.item__meta { margin-top: 3px; font-size: 13.5px; color: var(--muted); word-break: break-word; }
+.item__text { margin-top: 8px; font-size: 14.5px; color: var(--text); white-space: pre-line; }
+.item .actions { margin-top: auto; padding-top: 14px; }
+.empty {
+  border: 2px dashed #cdc3a6; border-radius: 20px; padding: 40px 32px; text-align: center;
+  display: grid; justify-items: center; gap: 10px;
+}
+.empty h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; }
+.empty p { max-width: 460px; color: var(--muted); }
+.empty .btn { margin-top: 6px; }
+.empty--wide { grid-column: 1 / -1; }
+
 /* ---------- миниатюры листов ---------- */
 .mini { height: 100%; padding: 13% 11%; display: flex; flex-direction: column; gap: 6px; background: #fff; }
 .mini i { display: block; height: 5px; border-radius: 2px; background: #dcdcdc; }

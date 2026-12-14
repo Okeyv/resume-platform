@@ -1,0 +1,7 @@
+<div class="actions">
+  <a class="btn btn--outline btn--sm" href="{% url 'item_edit' kind obj.pk %}">Изменить</a>
+  <form method="post" action="{% url 'item_delete' kind obj.pk %}" onsubmit="return confirm('{{ cfg.delete_confirm }}');">
+    {% csrf_token %}
+    <button type="submit" class="linkbtn linkbtn--danger">Удалить</button>
+  </form>
+</div>
