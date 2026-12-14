@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% block page_head %}{% endblock %}
+<div class="pgrid {% block grid_class %}{% endblock %}">
+  <nav class="side" aria-label="Разделы профиля">
+    {% for n in nav %}
+      <a class="side__link {% if n.key == active %}is-active{% endif %}" href="{{ n.url }}">
+        <svg class="ico"><use href="#i-{{ n.icon }}"/></svg>{{ n.label }}
+      </a>
+    {% endfor %}
+  </nav>
+  <div class="pmain">{% block main %}{% endblock %}</div>
+  {% block aside_wrap %}<aside class="paside">{% block aside %}{% endblock %}</aside>{% endblock %}
+</div>
+{% endblock %}
