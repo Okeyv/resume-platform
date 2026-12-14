@@ -2,7 +2,7 @@ import datetime
 
 from django import forms
 
-from .models import Education, Profile
+from .models import Achievement, Education, Experience, Profile
 
 
 class StyledModelForm(forms.ModelForm):
@@ -29,6 +29,43 @@ class ProfileForm(StyledModelForm):
             'summary': 'О себе',
         }
         widgets = {'summary': forms.Textarea(attrs={'rows': 5})}
+
+
+class ExperienceForm(StyledModelForm):
+    class Meta:
+        model = Experience
+        fields = ['position', 'company', 'start_date', 'end_date', 'description']
+        labels = {
+            'position': 'Должность',
+            'company': 'Компания',
+            'start_date': 'Начало работы',
+            'end_date': 'Окончание (пусто — по настоящее время)',
+            'description': 'Чем занимались',
+        }
+        widgets = {
+            'start_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+            'end_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+            'description': forms.Textarea(attrs={'rows': 4}),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        start, end = cleaned.get('start_date'), cleaned.get('end_date')
+        if start and end and end < start:
+            self.add_error('end_date', 'Дата окончания раньше даты начала.')
+        return cleaned
+
+
+class AchievementForm(forms.ModelForm):
+    class Meta:
+        model = Achievement
+        fields = ['text']
+        widgets = {
+            'text': forms.TextInput(
+                attrs={'class': 'input input--dark', 'placeholder': 'Что сделали и к чему это привело',
+                       'maxlength': 300}
+            )
+        }
 
 
 class EducationForm(StyledModelForm):
