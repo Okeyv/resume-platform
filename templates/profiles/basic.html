@@ -1,0 +1,39 @@
+{% extends 'profiles/layout.html' %}
+
+{% block title %}Профиль — Гардероб резюме{% endblock %}
+
+{% block page_head %}
+<section class="phero">
+  <div class="avatar" aria-hidden="true">{{ profile.initials }}</div>
+  <div class="phero__who">
+    <h1>{{ profile.display_name }}</h1>
+    <p>{{ hero_sub }}</p>
+  </div>
+  <ul class="stats">
+    {% for s in stats %}
+      <li><b>{{ s.n }}</b><span>{{ s.label }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
+
+{% block main %}
+<section class="card card--pad">
+  <h2 class="card__title">Основное</h2>
+  <p class="muted">Эти данные идут в шапку каждого резюме.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="fgrid">
+      {% for field in form %}{% include 'profiles/_field.html' %}{% endfor %}
+    </div>
+    <button type="submit" class="btn btn--terra">Сохранить</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block aside %}
+<section class="hint">
+  <h3>Подсказка</h3>
+  <p>Новая запись появится в каждом резюме скрытой. Включите её там, где нужна.</p>
+</section>
+{% endblock %}

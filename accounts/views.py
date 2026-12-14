@@ -9,6 +9,8 @@ def home(request):
 
 
 def register(request):
+    if request.user.is_authenticated:
+        return redirect('profile')
     form = RegisterForm(request.POST or None)
     if form.is_valid():
         user = form.save()
