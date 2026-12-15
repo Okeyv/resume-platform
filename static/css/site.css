@@ -306,6 +306,61 @@ select.input { appearance: auto; }
 .empty .btn { margin-top: 6px; }
 .empty--wide { grid-column: 1 / -1; }
 
+/* ---------- мои резюме ---------- */
+.rlayout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.rcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.rcard { background: var(--paper); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.rcard__top { position: relative; height: 262px; display: flex; justify-content: center; }
+.rcard__top--classic { background: var(--mint); }
+.rcard__top--modern { background: var(--peach); }
+.rcard__rail { position: absolute; left: 0; right: 0; top: 22px; height: 6px; background: var(--green); }
+.rcard__hang { position: relative; width: 166px; margin-top: 4px; }
+.rcard__hang .hanger { stroke: #8a3f28; width: 96%; margin-bottom: -10px; }
+.rcard__paper { height: 176px; background: #fff; border-radius: 4px; box-shadow: 0 10px 22px rgba(36, 76, 74, .22); overflow: hidden; }
+.rcard__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.rcard__title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rcard__title h2 { font-family: var(--serif); font-weight: 500; font-size: 23px; line-height: 1.2; min-width: 0; }
+.badge { flex: none; border-radius: 99px; padding: 4px 11px; font-size: 12px; color: #fff; }
+.badge--classic { background: var(--green); }
+.badge--modern { background: var(--terra); }
+.rcard__body > .muted { margin-top: 8px; font-size: 14px; }
+.rcard__incl { margin-top: 14px; font-size: 13px; }
+.bar { height: 8px; border-radius: 99px; background: var(--sand); margin-top: 6px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+.rcard:nth-child(even) .bar span { background: var(--terra); }
+.bar--thin { height: 7px; margin: 0 0 6px; }
+.rcard__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 18px; }
+.newcard {
+  background: var(--green); color: #fff; border-radius: 20px; padding: 28px 26px 28px; position: sticky; top: 16px;
+}
+.newcard--solo { max-width: 440px; position: static; margin-top: 14px; }
+.newcard h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; }
+.newcard__lead { margin: 8px 0 22px; font-size: 14.5px; color: rgba(255, 251, 242, .82); line-height: 1.5; }
+.field--dark label, .field--dark .label { color: #fff; }
+.field--dark .input { background: var(--paper); border-color: transparent; }
+.tpl-pick { display: grid; gap: 10px; }
+.tpl {
+  display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 11px; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, .28); background: transparent;
+}
+.tpl input { position: absolute; opacity: 0; pointer-events: none; }
+.tpl__radio { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); background: transparent; }
+.tpl.is-on { border-color: var(--gold); }
+.tpl.is-on .tpl__radio { border-color: var(--gold); background: radial-gradient(var(--gold) 0 45%, transparent 50%); }
+.tpl:has(input:checked) { border-color: var(--gold); }
+.tpl:has(input:checked) .tpl__radio { border-color: var(--gold); background: radial-gradient(var(--gold) 0 45%, transparent 50%); }
+.tpl:has(input:focus-visible) { outline: 3px solid rgba(232, 176, 75, .6); }
+.tpl__text { display: grid; line-height: 1.3; }
+.tpl__text b { font-size: 14px; }
+.tpl__text small { font-size: 12.5px; color: rgba(255, 251, 242, .75); }
+.newcard .btn--block { margin-top: 6px; padding: 15px; }
+.note {
+  display: flex; flex-wrap: wrap; gap: 8px 30px; align-items: center; margin-top: 28px;
+  background: var(--butter); border-radius: 14px; padding: 16px 24px; font-size: 14px;
+}
+.backlink { display: inline-block; margin-bottom: 8px; font-size: 13.5px; color: var(--terra); text-decoration: none; }
+.backlink:hover { text-decoration: underline; }
+
 /* ---------- миниатюры листов ---------- */
 .mini { height: 100%; padding: 13% 11%; display: flex; flex-direction: column; gap: 6px; background: #fff; }
 .mini i { display: block; height: 5px; border-radius: 2px; background: #dcdcdc; }
@@ -324,3 +379,35 @@ select.input { appearance: auto; }
 .mini__pills b { height: 8px; width: 28%; border-radius: 99px; background: var(--mint); }
 .mini__pills b.short { width: 18%; }
 
+/* ---------- редактор резюме ---------- */
+.ehead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+.ehead__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.egrid { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { border-radius: 20px; }
+.items { background: var(--paper); padding: 18px 18px 20px; }
+.items__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.items__head h2 { font-size: 14.5px; font-weight: 700; }
+.items__head span { font-size: 13px; }
+.sec { margin-top: 16px; }
+.sec__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: var(--terra); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sec__title { display: inline-flex; align-items: center; gap: 8px; }
+.sec__title .ico { width: 15px; height: 15px; }
+.sec__count { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 12px; }
+.row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 9px 10px 9px 12px; border-radius: 11px; margin-bottom: 4px;
+}
+.row.is-on { background: #e4eee8; }
+.row__check { display: flex; }
+.check {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; cursor: pointer;
+  border: 1.8px solid var(--green); background: #fff; color: #fff; font-size: 14px; line-height: 1; padding: 0;
+}
+.check.is-on { background: var(--green); }
+.row__label { font-size: 14.5px; line-height: 1.3; word-break: break-word; }
+.row:not(.is-on) .row__label { color: #4f605d; }
+.row__sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; word-break: break-word; }
+.row__move { display: flex; gap: 2px; }
+.row__move form { display: flex; }
+.arrow { width: 28px; height: 28px; border: 0; background: transparent; border-radius: 7px; color: var(--green); font-size: 17px; cursor: pointer; }
+.arrow:hover { background: rgba(36, 76, 74, .1); }

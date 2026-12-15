@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ resume.title }} — Гардероб резюме{% endblock %}
+
+{% block content %}
+<a class="backlink" href="{% url 'resume_list' %}">← Мои резюме</a>
+
+<div class="ehead">
+  <div>
+    <h1>{{ resume.title }}</h1>
+    <p class="muted">Целевая роль: {{ resume.target_role|default:'не указана' }}</p>
+  </div>
+</div>
+
+<div class="egrid">
+  <section class="panel items">
+    <div class="items__head">
+      <h2>Пункты резюме</h2>
+      <span>{{ summary.included }} из {{ summary.total }}</span>
+    </div>
+    <div class="bar bar--thin"><span style="width: {{ summary.percent }}%"></span></div>
+
+    {% for section in sections %}
+      {% if section.rows %}
+        <div class="sec">
+          <div class="sec__head">
+            <span class="sec__title"><svg class="ico"><use href="#i-{% if section.key == 'experience' %}briefcase{% elif section.key == 'projects' %}folder{% elif section.key == 'skills' %}bars{% else %}cap{% endif %}"/></svg>{{ section.title }}</span>
+            <span class="sec__count">{{ section.visible }} из {{ section.total }}</span>
+          </div>
+          {% for row in section.rows %}
+            <div class="row {% if row.item.is_visible %}is-on{% endif %}">
+              <form method="post" action="{% url 'item_toggle' resume.pk row.item.pk %}" class="row__check">
+                {% csrf_token %}
+                <button type="submit" class="check {% if row.item.is_visible %}is-on{% endif %}"
+                        title="{% if row.item.is_visible %}Скрыть в этом резюме{% else %}Показать в этом резюме{% endif %}"
+                        aria-label="{% if row.item.is_visible %}Скрыть{% else %}Показать{% endif %}: {{ row.label }}">{% if row.item.is_visible %}✓{% endif %}</button>
+              </form>
+              <div class="row__text">
+                <div class="row__label">{{ row.label }}</div>
+                {% if row.sub %}<div class="row__sub">{{ row.sub }}</div>{% endif %}
+              </div>
+              <div class="row__move">
+                <form method="post" action="{% url 'item_up' resume.pk row.item.pk %}">{% csrf_token %}<button type="submit" class="arrow" title="Выше" aria-label="Выше: {{ row.label }}">↑</button></form>
+                <form method="post" action="{% url 'item_down' resume.pk row.item.pk %}">{% csrf_token %}<button type="submit" class="arrow" title="Ниже" aria-label="Ниже: {{ row.label }}">↓</button></form>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% empty %}
+      <p class="muted">В профиле пока нет записей.</p>
+    {% endfor %}
+
+    <div class="hint hint--inline">Новые записи профиля появляются здесь скрытыми.</div>
+  </section>
+</div>
+{% endblock %}

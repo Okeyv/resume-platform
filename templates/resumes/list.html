@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои резюме — Гардероб резюме{% endblock %}
+
+{% block content %}
+<div class="pagehead">
+  <div>
+    <h1>Мои резюме</h1>
+    <p class="muted">{{ subtitle }}</p>
+  </div>
+</div>
+
+<div class="rlayout">
+  <div class="rcards">
+    {% for c in cards %}
+      <article class="rcard">
+        <div class="rcard__top rcard__top--{{ c.template }}" aria-hidden="true">
+          <div class="rcard__rail"></div>
+          <div class="rcard__hang">
+            {% include '_hanger.html' %}
+            <div class="rcard__paper">{% include '_mini_paper.html' with kind=c.template %}</div>
+          </div>
+        </div>
+        <div class="rcard__body">
+          <div class="rcard__title">
+            <h2>{{ c.resume.title }}</h2>
+            <span class="badge badge--{{ c.template }}">{{ c.template_label }}</span>
+          </div>
+          <p class="muted">Роль: {{ c.role }}</p>
+          <div class="tags">
+            {% for name, n in c.counts %}<span class="tag">{{ name }} {{ n }}</span>{% endfor %}
+          </div>
+          <p class="rcard__incl">Включено {{ c.included }} из {{ c.total }}</p>
+          <div class="bar"><span style="width: {{ c.percent }}%"></span></div>
+          <div class="rcard__actions">
+            <a class="btn btn--dark" href="{% url 'resume_editor' c.resume.pk %}">Открыть</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty empty--wide">
+        <h2>Образов пока нет</h2>
+        <p>Создайте первое резюме справа: оно возьмёт все пункты из вашего профиля, а лишнее вы скроете в редакторе.</p>
+        <p class="muted small">Профиль ещё пуст? <a href="{% url 'profile' %}">Сначала заполните его</a>.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <aside class="newcard">
+    {% include 'resumes/_new_form.html' %}
+  </aside>
+</div>
+
+<div class="note">
+  <b>Как живут образы:</b>
+  <span>правки профиля доходят до всех резюме</span>
+  <span>скрытое не попадает в PDF</span>
+  <span>у каждого резюме свой порядок пунктов</span>
+</div>
+{% endblock %}
