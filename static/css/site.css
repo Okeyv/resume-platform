@@ -438,6 +438,12 @@ select.input { appearance: auto; }
 /* ---------- редактор резюме ---------- */
 .ehead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
 .ehead__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--sand); }
+.seg__btn {
+  border: 0; background: transparent; color: var(--green); border-radius: 9px; padding: 10px 20px;
+  font: 600 14px var(--sans); cursor: pointer;
+}
+.seg__btn.is-active { background: var(--green); color: #fff; }
 .egrid { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .panel { border-radius: 20px; }
 .items { background: var(--paper); padding: 18px 18px 20px; }
@@ -467,3 +473,9 @@ select.input { appearance: auto; }
 .row__move form { display: flex; }
 .arrow { width: 28px; height: 28px; border: 0; background: transparent; border-radius: 7px; color: var(--green); font-size: 17px; cursor: pointer; }
 .arrow:hover { background: rgba(36, 76, 74, .1); }
+.preview { background: var(--sand-deep); padding: 18px; }
+.preview__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 13px; }
+.preview__head span { color: var(--muted); font-size: 12.5px; }
+.sheet { position: relative; width: 100%; background: #fff; box-shadow: 0 14px 34px rgba(60, 50, 20, .2); overflow: hidden; min-height: 300px; }
+.sheet iframe { display: block; border: 0; width: 794px; height: 1123px; transform-origin: 0 0; background: #fff; }
+
