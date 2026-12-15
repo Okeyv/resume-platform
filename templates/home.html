@@ -1,9 +1,133 @@
 {% extends 'base.html' %}
 
-{% block title %}Гардероб резюме{% endblock %}
+{% block title %}Гардероб резюме — один профиль, любое число резюме{% endblock %}
+{% block body_class %}is-landing{% endblock %}
 
-{% block content %}
-<h1>Гардероб резюме</h1>
-<p class="muted">Один профиль — любое число резюме.</p>
-<p><a class="btn btn--terra" href="{% url 'register' %}">Создать профиль</a></p>
+{% block shell %}
+<section class="hero">
+  <div class="container">
+    <header class="lp-head">
+      {% include '_logo.html' %}
+      <nav class="lp-nav">
+        <a href="#how">Как это работает</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'profile' %}">Профиль</a>
+          <a href="{% url 'resume_list' %}" class="btn btn--cream btn--sm">Мои резюме</a>
+        {% else %}
+          <a href="{% url 'login' %}">Войти</a>
+          <a href="{% url 'register' %}" class="btn btn--cream btn--sm">Начать</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <div class="hero__grid">
+      <div class="hero__text">
+        <span class="pill">Профиль — шкаф, резюме — образ</span>
+        <h1>Один профиль — <em>любое число</em> резюме</h1>
+        <p class="lead">Внесите опыт, навыки и проекты один раз. Под каждую роль соберите свой образ и скачайте готовый PDF.</p>
+        <div class="hero__cta">
+          {% if user.is_authenticated %}
+            <a href="{% url 'resume_list' %}" class="btn btn--terra btn--lg">Открыть мои резюме</a>
+          {% else %}
+            <a href="{% url 'register' %}" class="btn btn--terra btn--lg">Создать профиль</a>
+          {% endif %}
+          <a href="#how" class="btn btn--ghost btn--lg">Как это работает</a>
+        </div>
+        <ul class="ticks ticks--row">
+          <li>2 шаблона</li>
+          <li>Живой предпросмотр</li>
+          <li>Скачивание PDF</li>
+        </ul>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <div class="rack">
+          <div class="rack__rail"></div>
+          <div class="rack__item">
+            {% include '_hanger.html' %}
+            <div class="rack__card">{% include '_mini_paper.html' with kind='classic' %}</div>
+            <div class="rack__label"><b>Backend</b><span>Classic</span></div>
+          </div>
+          <div class="rack__item">
+            {% include '_hanger.html' %}
+            <div class="rack__card">{% include '_mini_paper.html' with kind='modern' %}</div>
+            <div class="rack__label"><b>Тимлид</b><span>Modern</span></div>
+          </div>
+          <div class="rack__item">
+            {% include '_hanger.html' %}
+            <div class="rack__card rack__card--empty"><svg class="ico"><use href="#i-plus"/></svg></div>
+            <div class="rack__label"><b>Новая роль</b><span>ваш шаблон</span></div>
+          </div>
+        </div>
+        <div class="wardrobe-bar">
+          <b>Один профиль:</b>
+          <span>опыт</span><span>навыки</span><span>проекты</span><span>образование</span><span>о себе</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="container">
+    <h2 class="section-title">Три шага до готового PDF</h2>
+    <div class="steps__grid">
+      <article class="step step--paper">
+        <span class="step__num">1</span>
+        <h3>Заполните профиль</h3>
+        <p>Места работы с достижениями, навыки с уровнем, проекты и учёба.</p>
+        <div class="step__demo chips"><span>Python 5/5</span><span>Django 5/5</span><span>Git 5/5</span></div>
+      </article>
+      <article class="step step--mint">
+        <span class="step__num">2</span>
+        <h3>Соберите резюме под роль</h3>
+        <p>Отметьте нужные пункты, поменяйте порядок и выберите шаблон.</p>
+        <div class="step__demo checklist">
+          <div class="on">Сервис учёта задач</div>
+          <div class="off">Бот-напоминатель</div>
+        </div>
+      </article>
+      <article class="step step--peach">
+        <span class="step__num">3</span>
+        <h3>Скачайте PDF</h3>
+        <p>Предпросмотр и файл строятся из одного листа A4, поэтому совпадают.</p>
+        <div class="step__demo file"><svg class="ico"><use href="#i-download"/></svg>resume-1.pdf</div>
+      </article>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature__ico"><svg class="ico"><use href="#i-sync"/></svg></span>
+        <h4>Всегда свежие данные</h4>
+        <p>Обновили профиль — обновились все резюме.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico"><svg class="ico"><use href="#i-eye"/></svg></span>
+        <h4>Лишнее — скрыть</h4>
+        <p>Пункт пропадает из резюме, но остаётся в профиле.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico"><svg class="ico"><use href="#i-doc"/></svg></span>
+        <h4>Настоящий текст в PDF</h4>
+        <p>Его можно выделить и скопировать.</p>
+      </div>
+      <div class="feature">
+        <span class="feature__ico"><svg class="ico"><use href="#i-lock"/></svg></span>
+        <h4>Только ваши записи</h4>
+        <p>Другие пользователи их не видят.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta__in">
+    <h2>Соберите первый образ из своего профиля</h2>
+    {% if user.is_authenticated %}
+      <a href="{% url 'resume_list' %}" class="btn btn--cream btn--lg">Мои резюме</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="btn btn--cream btn--lg">Создать профиль</a>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

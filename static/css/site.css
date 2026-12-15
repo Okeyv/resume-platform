@@ -129,6 +129,21 @@ select.input { appearance: auto; }
 }
 .topbar__logout:hover { text-decoration: underline; }
 
+/* ---------- лендинг ---------- */
+.hero { background: var(--green); color: var(--paper); padding-bottom: 72px; }
+.lp-head { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.lp-nav { display: flex; align-items: center; gap: 24px; }
+.lp-nav a:not(.btn) { color: #fff; text-decoration: none; font-size: 14px; }
+.lp-nav a:not(.btn):hover { text-decoration: underline; }
+.hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding-top: 28px; }
+.pill {
+  display: inline-block; padding: 6px 14px; border: 1px solid var(--gold); border-radius: 99px;
+  color: var(--gold-soft); font-size: 12.5px; margin-bottom: 26px;
+}
+.hero h1 { font-family: var(--serif); font-weight: 500; font-size: 58px; line-height: 1.08; color: var(--paper); }
+.hero h1 em { font-style: italic; color: var(--gold-soft); }
+.lead { margin-top: 22px; max-width: 430px; font-size: 17px; line-height: 1.55; color: rgba(255, 251, 242, .88); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .ticks li { position: relative; padding-left: 20px; color: rgba(255, 251, 242, .88); font-size: 15px; margin-top: 8px; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-soft); }
 .ticks--row { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; }
@@ -155,6 +170,47 @@ select.input { appearance: auto; }
 .rack__label { margin-top: 12px; display: grid; gap: 1px; }
 .rack__label b { font-size: 12.5px; color: #fff; }
 .rack__label span { font-size: 11.5px; color: rgba(255, 251, 242, .65); }
+.wardrobe-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 28px;
+  padding: 14px 20px; border-radius: 12px; background: var(--green-deep); font-size: 13px;
+}
+.wardrobe-bar b { color: var(--gold-soft); }
+
+.steps { padding: 72px 0 80px; }
+.section-title { font-family: var(--serif); font-weight: 500; font-size: 36px; margin-bottom: 30px; }
+.steps__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step { border-radius: 18px; padding: 26px 26px 28px; display: flex; flex-direction: column; }
+.step--paper { background: var(--paper); }
+.step--mint { background: var(--mint); }
+.step--peach { background: var(--peach); }
+.step__num { font-family: var(--serif); font-size: 42px; line-height: 1; color: var(--terra); }
+.step h3 { margin-top: 18px; font-size: 16px; font-weight: 700; }
+.step p { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.step__demo { margin-top: auto; padding-top: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { background: var(--mint); border-radius: 99px; padding: 5px 11px; font-size: 12px; }
+.checklist { background: var(--paper); border-radius: 10px; padding: 10px 14px; margin-top: auto; font-size: 12.5px; }
+.checklist .on::before { content: "✓ "; }
+.checklist .off { color: var(--muted); text-decoration: line-through; margin-top: 3px; }
+.file {
+  display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 10px;
+  padding: 12px 14px; font-size: 13px; color: var(--green);
+}
+.file .ico { color: var(--terra); }
+.features {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin-top: 54px; padding-top: 38px; border-top: 1px solid var(--line);
+}
+.feature__ico {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+  background: var(--green); color: #fff; margin-bottom: 14px;
+}
+.feature h4 { font-size: 14.5px; font-weight: 700; }
+.feature p { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.cta { background: var(--terra); color: var(--paper); padding: 52px 0; }
+.cta__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.cta h2 { font-family: var(--serif); font-weight: 500; font-size: 32px; }
+
 /* ---------- вход и регистрация ---------- */
 .auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
 .auth__side {
