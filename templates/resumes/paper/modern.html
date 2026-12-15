@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }}</title>
+<style>
+  /* CSS только здесь, без внешних файлов: WeasyPrint не зависит от настроек сервера. */
+  /* Шапка идёт «под обрез» на первой странице; на следующих страницах поля как обычно. */
+  @page { size: A4; margin: 15mm 0; }
+  @page :first { margin-top: 0; }
+  html { background: #fff; }
+  body {
+    font-family: "Inter", "DejaVu Sans", Arial, sans-serif;
+    font-size: 9.5pt; line-height: 1.45; color: #222; margin: 0;
+  }
+  @media screen { body { padding-bottom: 15mm; } }
+
+  .head { background: #244c4a; color: #fff; padding: 16mm 18mm 9mm; }
+  .head h1 { font-size: 22pt; font-weight: 700; margin: 0 0 3pt; }
+  .head .headline { font-size: 12pt; color: #f0a98a; margin: 0 0 6pt; }
+  .head .contacts { font-size: 8.5pt; color: #e3eeea; margin: 0; }
+
+  .main { padding: 4mm 18mm 0; }
+  h2 {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+    color: #a9553a; margin: 15pt 0 6pt;
+  }
+  p { margin: 0 0 3pt; }
+  .job { margin-bottom: 9pt; page-break-inside: avoid; }
+  .job-title { font-weight: 700; }
+  .period { color: #666; font-size: 9pt; margin-bottom: 2pt; }
+  .muted { color: #666; font-size: 9pt; }
+  ul { margin: 3pt 0 0 14pt; padding: 0; }
+  li { margin-bottom: 1pt; }
+  .pills { margin-top: 2pt; }
+  .pills span {
+    display: inline-block; background: #d9e8e1; color: #244c4a; border-radius: 12pt;
+    padding: 2pt 9pt; margin: 0 4pt 5pt 0; font-size: 8.5pt;
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>{{ doc.header.full_name|default:'Имя не указано' }}</h1>
+    {% if doc.header.headline %}<p class="headline">{{ doc.header.headline }}</p>{% endif %}
+    <p class="contacts">
+      {{ doc.header.email }}{% if doc.header.phone %} · {{ doc.header.phone }}{% endif %}{% if doc.header.city %} · {{ doc.header.city }}{% endif %}{% if doc.header.links %} · {{ doc.header.links }}{% endif %}
+    </p>
+  </div>
+
+  <div class="main">
+    {% if doc.summary %}<h2>— О себе</h2><p>{{ doc.summary|linebreaksbr }}</p>{% endif %}
+
+    {% if doc.experience %}<h2>— Опыт работы</h2>
+      {% for job in doc.experience %}
+        <div class="job">
+          <div class="job-title">{{ job.position }} · {{ job.company }}</div>
+          <div class="period">{{ job.period }}</div>
+          {% if job.description %}<p>{{ job.description|linebreaksbr }}</p>{% endif %}
+          {% if job.achievements %}<ul>{% for a in job.achievements %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if doc.projects %}<h2>— Проекты</h2>
+      {% for p in doc.projects %}
+        <div class="job">
+          <div class="job-title">{{ p.title }}</div>
+          {% if p.technologies %}<div class="period">{{ p.technologies }}</div>{% endif %}
+          {% if p.description %}<p>{{ p.description|linebreaksbr }}</p>{% endif %}
+          {% if p.url %}<div class="muted">{{ p.url }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if doc.skills %}<h2>— Навыки</h2>
+      <div class="pills">{% for s in doc.skills %}<span>{{ s.name }} · {{ s.level }}/5</span>{% endfor %}</div>
+    {% endif %}
+
+    {% if doc.education %}<h2>— Образование</h2>
+      {% for e in doc.education %}
+        <div class="job"><span class="job-title">{{ e.institution }}</span>{% if e.degree %}, {{ e.degree }}{% endif %} <span class="muted">{{ e.years }}</span></div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -10,6 +10,14 @@
     <h1>{{ resume.title }}</h1>
     <p class="muted">Целевая роль: {{ resume.target_role|default:'не указана' }}</p>
   </div>
+  <div class="ehead__actions">
+    <form method="post" action="{% url 'set_template' resume.pk %}" class="seg">
+      {% csrf_token %}
+      {% for value, label in templates %}
+        <button type="submit" name="template" value="{{ value }}" class="seg__btn {% if resume.template == value %}is-active{% endif %}">{{ label }}</button>
+      {% endfor %}
+    </form>
+  </div>
 </div>
 
 <div class="egrid">
@@ -53,5 +61,36 @@
 
     <div class="hint hint--inline">Новые записи профиля появляются здесь скрытыми.</div>
   </section>
+
+  <section class="panel preview">
+    <div class="preview__head">
+      <b>Предпросмотр</b>
+      <span>Лист A4 · совпадает с PDF</span>
+    </div>
+    <div class="sheet" id="sheet">
+      <iframe id="sheet-frame" src="{% url 'resume_preview' resume.pk %}" title="Предпросмотр резюме"></iframe>
+    </div>
+  </section>
 </div>
+
+<script>
+  // Лист A4 в iframe имеет ширину 794px; здесь он просто масштабируется под ширину панели.
+  (function () {
+    var sheet = document.getElementById('sheet');
+    var frame = document.getElementById('sheet-frame');
+    var PAGE_W = 794;
+    function fit() {
+      var scale = Math.min(1, sheet.clientWidth / PAGE_W);
+      var doc = frame.contentDocument;
+      var h = doc && doc.documentElement ? doc.documentElement.scrollHeight : 1123;
+      frame.style.width = PAGE_W + 'px';
+      frame.style.height = h + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+      sheet.style.height = Math.round(h * scale) + 'px';
+    }
+    frame.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
 {% endblock %}

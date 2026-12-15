@@ -1,13 +1,28 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_POST
 
 from profiles.utils import plural
 
 from .forms import TEMPLATE_INFO, ResumeForm
 from .models import Resume, ResumeItem
-from .services import editor_sections, resume_card, resume_summary, sync_items
+from .services import (
+    build_resume_document,
+    editor_sections,
+    resume_card,
+    resume_summary,
+    sync_items,
+)
+
+
+def render_paper(resume):
+    # один и тот же лист используется и для предпросмотра, и для PDF
+    doc = build_resume_document(resume)
+    return render_to_string(f'resumes/paper/{resume.template}.html', {'doc': doc})
 
 
 @login_required
@@ -62,6 +77,13 @@ def resume_editor(request, pk):
 
 
 @login_required
+@xframe_options_sameorigin
+def resume_preview(request, pk):
+    resume = get_object_or_404(Resume, pk=pk, user=request.user)
+    return HttpResponse(render_paper(resume))
+
+
+@login_required
 @require_POST
 def item_toggle(request, pk, item_id):
     resume = get_object_or_404(Resume, pk=pk, user=request.user)
@@ -84,4 +106,15 @@ def item_move(request, pk, item_id, direction):
         item.position, other.position = other.position, item.position
         item.save(update_fields=['position'])
         other.save(update_fields=['position'])
+    return redirect('resume_editor', pk=resume.pk)
+
+
+@login_required
+@require_POST
+def set_template(request, pk):
+    resume = get_object_or_404(Resume, pk=pk, user=request.user)
+    template = request.POST.get('template')
+    if template in dict(Resume.TEMPLATES):
+        resume.template = template
+        resume.save(update_fields=['template'])
     return redirect('resume_editor', pk=resume.pk)

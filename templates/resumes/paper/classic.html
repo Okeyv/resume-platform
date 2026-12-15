@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }}</title>
+<style>
+  /* CSS только здесь, без внешних файлов: WeasyPrint не зависит от настроек сервера. */
+  @page { size: A4; margin: 15mm; }
+  html { background: #fff; }
+  body {
+    font-family: "Inter", "DejaVu Sans", Arial, sans-serif;
+    font-size: 9.5pt; line-height: 1.45; color: #222; margin: 0;
+  }
+  /* В браузере (предпросмотр) поля листа делаем отступом; в PDF их задаёт @page. */
+  @media screen { body { padding: 15mm; } }
+
+  h1 { font-family: "Lora", "DejaVu Serif", Georgia, serif; font-size: 22pt; font-weight: 500; margin: 0 0 3pt; }
+  .headline { font-size: 12pt; color: #555; margin: 0 0 4pt; }
+  .contacts { font-size: 8.5pt; color: #555; margin: 0 0 10pt; }
+  h2 {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
+    border-bottom: 1px solid #999; padding-bottom: 2pt; margin: 14pt 0 6pt;
+  }
+  p { margin: 0 0 3pt; }
+  .entry { margin-bottom: 8pt; page-break-inside: avoid; }
+  .entry-head { font-weight: 700; }
+  .muted { color: #666; font-size: 9pt; }
+  table.split { width: 100%; border-collapse: collapse; }
+  table.split td { padding: 0; vertical-align: top; }
+  table.split td.r { text-align: right; white-space: nowrap; color: #666; font-size: 9pt; padding-left: 10pt; }
+  ul { margin: 3pt 0 0 14pt; padding: 0; }
+  li { margin-bottom: 1pt; }
+</style>
+</head>
+<body>
+  <h1>{{ doc.header.full_name|default:'Имя не указано' }}</h1>
+  {% if doc.header.headline %}<p class="headline">{{ doc.header.headline }}</p>{% endif %}
+  <p class="contacts">
+    {{ doc.header.email }}{% if doc.header.phone %} · {{ doc.header.phone }}{% endif %}{% if doc.header.city %} · {{ doc.header.city }}{% endif %}{% if doc.header.links %} · {{ doc.header.links }}{% endif %}
+  </p>
+
+  {% if doc.summary %}<h2>О себе</h2><p>{{ doc.summary|linebreaksbr }}</p>{% endif %}
+
+  {% if doc.experience %}<h2>Опыт работы</h2>
+    {% for job in doc.experience %}
+      <div class="entry">
+        <table class="split"><tr>
+          <td class="entry-head">{{ job.position }}, {{ job.company }}</td>
+          <td class="r">{{ job.period }}</td>
+        </tr></table>
+        {% if job.description %}<p>{{ job.description|linebreaksbr }}</p>{% endif %}
+        {% if job.achievements %}<ul>{% for a in job.achievements %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if doc.projects %}<h2>Проекты</h2>
+    {% for p in doc.projects %}
+      <div class="entry">
+        <div class="entry-head">{{ p.title }}</div>
+        {% if p.technologies %}<div class="muted">{{ p.technologies }}</div>{% endif %}
+        {% if p.description %}<p>{{ p.description|linebreaksbr }}</p>{% endif %}
+        {% if p.url %}<div class="muted">{{ p.url }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if doc.skills %}<h2>Навыки</h2>
+    <p>{% for s in doc.skills %}{{ s.name }} ({{ s.level }}/5){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+
+  {% if doc.education %}<h2>Образование</h2>
+    {% for e in doc.education %}
+      <div class="entry"><span class="entry-head">{{ e.institution }}</span>{% if e.degree %}, {{ e.degree }}{% endif %} <span class="muted">{{ e.years }}</span></div>
+    {% endfor %}
+  {% endif %}
+</body>
+</html>
