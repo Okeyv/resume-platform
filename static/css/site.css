@@ -407,3 +407,7 @@ select.input { appearance: auto; }
 .row__label { font-size: 14.5px; line-height: 1.3; word-break: break-word; }
 .row:not(.is-on) .row__label { color: #4f605d; }
 .row__sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; word-break: break-word; }
+.row__move { display: flex; gap: 2px; }
+.row__move form { display: flex; }
+.arrow { width: 28px; height: 28px; border: 0; background: transparent; border-radius: 7px; color: var(--green); font-size: 17px; cursor: pointer; }
+.arrow:hover { background: rgba(36, 76, 74, .1); }

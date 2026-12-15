@@ -1,11 +1,12 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from profiles.utils import plural
 
 from .forms import TEMPLATE_INFO, ResumeForm
-from .models import Resume
+from .models import Resume, ResumeItem
 from .services import editor_sections, resume_card, resume_summary, sync_items
 
 
@@ -58,3 +59,29 @@ def resume_editor(request, pk):
         'summary': summary,
         'templates': Resume.TEMPLATES,
     })
+
+
+@login_required
+@require_POST
+def item_toggle(request, pk, item_id):
+    resume = get_object_or_404(Resume, pk=pk, user=request.user)
+    item = get_object_or_404(ResumeItem, pk=item_id, resume=resume)
+    item.is_visible = not item.is_visible
+    item.save(update_fields=['is_visible'])
+    return redirect('resume_editor', pk=resume.pk)
+
+
+@login_required
+@require_POST
+def item_move(request, pk, item_id, direction):
+    resume = get_object_or_404(Resume, pk=pk, user=request.user)
+    item = get_object_or_404(ResumeItem, pk=item_id, resume=resume)
+    siblings = list(resume.items.filter(item_type=item.item_type))    # порядок внутри раздела
+    i = siblings.index(item)
+    j = i - 1 if direction == 'up' else i + 1
+    if 0 <= j < len(siblings):
+        other = siblings[j]
+        item.position, other.position = other.position, item.position
+        item.save(update_fields=['position'])
+        other.save(update_fields=['position'])
+    return redirect('resume_editor', pk=resume.pk)
