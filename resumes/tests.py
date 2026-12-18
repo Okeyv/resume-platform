@@ -1,4 +1,5 @@
 import datetime
+import unittest
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -11,6 +12,12 @@ from .services import build_resume_document, sync_items
 
 User = get_user_model()
 PASSWORD = 'test-pass-12345'
+
+try:
+    import weasyprint  # noqa: F401
+    HAS_WEASYPRINT = True
+except Exception:    # не установлена или не хватает системных библиотек
+    HAS_WEASYPRINT = False
 
 
 class IsolationTests(TestCase):
@@ -34,7 +41,7 @@ class IsolationTests(TestCase):
 
     def test_other_user_gets_404_on_resume_pages(self):
         self.client.login(username='bob', password=PASSWORD)
-        for name in ('resume_editor', 'resume_preview'):
+        for name in ('resume_editor', 'resume_preview', 'resume_pdf'):
             url = reverse(name, args=[self.resume.pk])
             self.assertEqual(self.client.get(url).status_code, 404, url)
 
@@ -242,3 +249,15 @@ class PageSmokeTests(TestCase):
             response = self.client.get(reverse('resume_preview', args=[self.resume.pk]))
             self.assertContains(response, 'Алексей Иванов')
             self.assertContains(response, 'Перевёл уведомления в фон')
+
+    @unittest.skipUnless(HAS_WEASYPRINT, 'WeasyPrint не установлен или не хватает системных библиотек')
+    def test_pdf_is_downloaded(self):
+        self.client.login(username='alex', password=PASSWORD)
+        for template in ('classic', 'modern'):
+            self.resume.template = template
+            self.resume.save()
+            response = self.client.get(reverse('resume_pdf', args=[self.resume.pk]))
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response['Content-Type'], 'application/pdf')
+            self.assertIn('attachment', response['Content-Disposition'])
+            self.assertTrue(response.content.startswith(b'%PDF'))

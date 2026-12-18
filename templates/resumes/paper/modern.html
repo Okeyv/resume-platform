@@ -83,5 +83,6 @@
       {% endfor %}
     {% endif %}
   </div>
+  {% if print_mode %}<script>window.addEventListener('load', function () { window.print(); });</script>{% endif %}
 </body>
 </html>

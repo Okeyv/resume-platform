@@ -11,4 +11,5 @@ urlpatterns = [
     path('<int:pk>/move/<int:item_id>/up/', views.item_move, {'direction': 'up'}, name='item_up'),
     path('<int:pk>/move/<int:item_id>/down/', views.item_move, {'direction': 'down'}, name='item_down'),
     path('<int:pk>/template/', views.set_template, name='set_template'),
+    path('<int:pk>/pdf/', views.resume_pdf, name='resume_pdf'),
 ]

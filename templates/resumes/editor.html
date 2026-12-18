@@ -17,6 +17,7 @@
         <button type="submit" name="template" value="{{ value }}" class="seg__btn {% if resume.template == value %}is-active{% endif %}">{{ label }}</button>
       {% endfor %}
     </form>
+    <a class="btn btn--terra" href="{% url 'resume_pdf' resume.pk %}">Скачать PDF</a>
   </div>
 </div>
 

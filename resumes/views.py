@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_POST
 
@@ -19,10 +20,12 @@ from .services import (
 )
 
 
-def render_paper(resume):
+def render_paper(resume, print_mode=False):
     # один и тот же лист используется и для предпросмотра, и для PDF
     doc = build_resume_document(resume)
-    return render_to_string(f'resumes/paper/{resume.template}.html', {'doc': doc})
+    return render_to_string(
+        f'resumes/paper/{resume.template}.html', {'doc': doc, 'print_mode': print_mode}
+    )
 
 
 @login_required
@@ -80,7 +83,7 @@ def resume_editor(request, pk):
 @xframe_options_sameorigin
 def resume_preview(request, pk):
     resume = get_object_or_404(Resume, pk=pk, user=request.user)
-    return HttpResponse(render_paper(resume))
+    return HttpResponse(render_paper(resume, print_mode=bool(request.GET.get('print'))))
 
 
 @login_required
@@ -118,3 +121,19 @@ def set_template(request, pk):
         resume.template = template
         resume.save(update_fields=['template'])
     return redirect('resume_editor', pk=resume.pk)
+
+
+@login_required
+def resume_pdf(request, pk):
+    resume = get_object_or_404(Resume, pk=pk, user=request.user)
+    try:
+        # импорт внутри вью: если библиотека сломана, остальной сайт продолжает работать
+        from weasyprint import HTML
+    except (ImportError, OSError):
+        # запасной вариант из документации: лист в браузере и «Печать → Сохранить как PDF»
+        return redirect(f"{reverse('resume_preview', args=[resume.pk])}?print=1")
+    pdf = HTML(string=render_paper(resume)).write_pdf()
+    response = HttpResponse(pdf, content_type='application/pdf')
+    # в имени файла pk, а не название: кириллица в заголовке требует отдельного кодирования
+    response['Content-Disposition'] = f'attachment; filename="resume-{resume.pk}.pdf"'
+    return response
