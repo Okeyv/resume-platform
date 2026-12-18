@@ -34,6 +34,7 @@
           <div class="bar"><span style="width: {{ c.percent }}%"></span></div>
           <div class="rcard__actions">
             <a class="btn btn--dark" href="{% url 'resume_editor' c.resume.pk %}">Открыть</a>
+            <a class="btn btn--outline" href="{% url 'resume_pdf' c.resume.pk %}">Скачать PDF</a>
           </div>
         </div>
       </article>

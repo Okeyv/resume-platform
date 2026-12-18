@@ -20,6 +20,7 @@
   h2 {
     font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
     border-bottom: 1px solid #999; padding-bottom: 2pt; margin: 14pt 0 6pt;
+    page-break-after: avoid; break-after: avoid;
   }
   p { margin: 0 0 3pt; }
   .entry { margin-bottom: 8pt; page-break-inside: avoid; }
@@ -74,5 +75,6 @@
       <div class="entry"><span class="entry-head">{{ e.institution }}</span>{% if e.degree %}, {{ e.degree }}{% endif %} <span class="muted">{{ e.years }}</span></div>
     {% endfor %}
   {% endif %}
+  {% if print_mode %}<script>window.addEventListener('load', function () { window.print(); });</script>{% endif %}
 </body>
 </html>
