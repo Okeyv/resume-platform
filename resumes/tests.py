@@ -108,6 +108,16 @@ class ResumeServiceTests(TestCase):
             doc = build_resume_document(resume)
             self.assertEqual(doc['experience'][0]['company'], 'NewCorp')
 
+    def test_override_does_not_change_profile(self):
+        sync_items(self.resume, default_visible=True)
+        item = self.resume.items.get()
+        item.text_override = 'Для этой вакансии'
+        item.save()
+        doc = build_resume_document(self.resume)
+        self.assertEqual(doc['experience'][0]['description'], 'Для этой вакансии')
+        self.exp.refresh_from_db()
+        self.assertEqual(self.exp.description, 'Из профиля')
+
     def test_target_role_replaces_headline_in_document(self):
         self.user.profile.headline = 'Разработчик'
         self.user.profile.save()
@@ -187,6 +197,14 @@ class ResumeViewsTests(TestCase):
         self.client.get(reverse('resume_editor', args=[self.first.pk]))
         new_item = self.first.items.get(item_id=Experience.objects.get(company='Gamma Corp').pk)
         self.assertFalse(new_item.is_visible)
+
+    def test_text_override_saved_only_for_experience_and_projects(self):
+        item = self.first.items.first()
+        self.client.post(reverse('item_text', args=[self.first.pk, item.pk]),
+                         {'text_override': '  Только для этой вакансии '})
+        item.refresh_from_db()
+        self.assertEqual(item.text_override, 'Только для этой вакансии')
+        self.assertEqual(Experience.objects.get(pk=item.item_id).description, '')
 
     def test_preview_contains_resume_text_and_hidden_items_are_absent(self):
         item = self.first.items.first()

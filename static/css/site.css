@@ -473,6 +473,13 @@ select.input { appearance: auto; }
 .row__move form { display: flex; }
 .arrow { width: 28px; height: 28px; border: 0; background: transparent; border-radius: 7px; color: var(--green); font-size: 17px; cursor: pointer; }
 .arrow:hover { background: rgba(36, 76, 74, .1); }
+.row__edit { grid-column: 1 / -1; margin: -4px 0 0 32px; font-size: 13px; }
+.row__edit summary { cursor: pointer; color: var(--muted); font-size: 11.5px; font-weight: 500; width: max-content; padding: 1px 0; }
+.row__edit summary:hover, .row__edit[open] summary { color: var(--terra); }
+.row__edit.has-text summary { color: var(--terra); }
+.row__edit textarea { margin-top: 8px; min-height: 72px; font-size: 13.5px; }
+.row__edit-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 0 4px; }
+.row__edit-foot small { color: var(--muted); font-size: 11.5px; line-height: 1.3; }
 .preview { background: var(--sand-deep); padding: 18px; }
 .preview__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 13px; }
 .preview__head span { color: var(--muted); font-size: 12.5px; }
