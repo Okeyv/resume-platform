@@ -140,7 +140,7 @@ select.input { appearance: auto; }
   display: inline-block; padding: 6px 14px; border: 1px solid var(--gold); border-radius: 99px;
   color: var(--gold-soft); font-size: 12.5px; margin-bottom: 26px;
 }
-.hero h1 { font-family: var(--serif); font-weight: 500; font-size: 58px; line-height: 1.08; color: var(--paper); }
+.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 4.6vw, 56px); line-height: 1.08; color: var(--paper); }
 .hero h1 em { font-style: italic; color: var(--gold-soft); }
 .lead { margin-top: 22px; max-width: 430px; font-size: 17px; line-height: 1.55; color: rgba(255, 251, 242, .88); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
@@ -151,11 +151,11 @@ select.input { appearance: auto; }
 
 .rack { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 6px; }
 .rack--two { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.rack__rail { position: absolute; left: -4px; right: -4px; top: 14px; height: 5px; border-radius: 3px; background: var(--gold); }
+.rack__rail { position: absolute; left: -4px; right: -4px; top: 16px; height: 5px; border-radius: 3px; background: var(--gold); }
 .rack__item { position: relative; text-align: center; }
 .hanger {
-  display: block; width: 74%; height: auto; margin: 0 auto -9px; position: relative; z-index: 1;
-  fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  display: block; width: 92%; height: auto; margin: 0 auto -10px; position: relative; z-index: 1;
+  fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
 }
 .rack__card {
   position: relative; background: #fff; border-radius: 7px; aspect-ratio: .74;
@@ -171,7 +171,7 @@ select.input { appearance: auto; }
 .rack__label b { font-size: 12.5px; color: #fff; }
 .rack__label span { font-size: 11.5px; color: rgba(255, 251, 242, .65); }
 .wardrobe-bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 28px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 28px;
   padding: 14px 20px; border-radius: 12px; background: var(--green-deep); font-size: 13px;
 }
 .wardrobe-bar b { color: var(--gold-soft); }
@@ -185,11 +185,12 @@ select.input { appearance: auto; }
 .step--peach { background: var(--peach); }
 .step__num { font-family: var(--serif); font-size: 42px; line-height: 1; color: var(--terra); }
 .step h3 { margin-top: 18px; font-size: 16px; font-weight: 700; }
-.step p { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.5; }
-.step__demo { margin-top: auto; padding-top: 18px; }
+/* margin-bottom у текста — это минимальный зазор до плашки, даже когда текст занимает всю высоту карточки */
+.step p { margin-top: 8px; margin-bottom: 20px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.step__demo { margin-top: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips span { background: var(--mint); border-radius: 99px; padding: 5px 11px; font-size: 12px; }
-.checklist { background: var(--paper); border-radius: 10px; padding: 10px 14px; margin-top: auto; font-size: 12.5px; }
+.checklist { background: var(--paper); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; }
 .checklist .on::before { content: "✓ "; }
 .checklist .off { color: var(--muted); text-decoration: line-through; margin-top: 3px; }
 .file {
@@ -371,7 +372,7 @@ select.input { appearance: auto; }
 .rcard__top--modern { background: var(--peach); }
 .rcard__rail { position: absolute; left: 0; right: 0; top: 22px; height: 6px; background: var(--green); }
 .rcard__hang { position: relative; width: 166px; margin-top: 4px; }
-.rcard__hang .hanger { stroke: #8a3f28; width: 96%; margin-bottom: -10px; }
+.rcard__hang .hanger { stroke: #8a3f28; width: 100%; margin-bottom: -10px; }
 .rcard__paper { height: 176px; background: #fff; border-radius: 4px; box-shadow: 0 10px 22px rgba(36, 76, 74, .22); overflow: hidden; }
 .rcard__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
 .rcard__title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
