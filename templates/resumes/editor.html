@@ -52,6 +52,19 @@
                 <form method="post" action="{% url 'item_up' resume.pk row.item.pk %}">{% csrf_token %}<button type="submit" class="arrow" title="Выше" aria-label="Выше: {{ row.label }}">↑</button></form>
                 <form method="post" action="{% url 'item_down' resume.pk row.item.pk %}">{% csrf_token %}<button type="submit" class="arrow" title="Ниже" aria-label="Ниже: {{ row.label }}">↓</button></form>
               </div>
+              {% if row.can_override %}
+                <details class="row__edit {% if row.item.text_override %}has-text{% endif %}" {% if row.item.text_override %}open{% endif %}>
+                  <summary title="Правка действует только в этом резюме, профиль не меняется">✎ {% if row.item.text_override %}свой текст в этом резюме{% else %}свой текст{% endif %}</summary>
+                  <form method="post" action="{% url 'item_text' resume.pk row.item.pk %}">
+                    {% csrf_token %}
+                    <textarea name="text_override" rows="3" class="input" placeholder="{{ row.original }}">{{ row.item.text_override }}</textarea>
+                    <div class="row__edit-foot">
+                      <small>Профиль не изменится. Пустое поле вернёт текст из профиля.</small>
+                      <button type="submit" class="btn btn--dark btn--sm">Сохранить</button>
+                    </div>
+                  </form>
+                </details>
+              {% endif %}
             </div>
           {% endfor %}
         </div>

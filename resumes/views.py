@@ -114,6 +114,17 @@ def item_move(request, pk, item_id, direction):
 
 @login_required
 @require_POST
+def item_text(request, pk, item_id):
+    resume = get_object_or_404(Resume, pk=pk, user=request.user)
+    item = get_object_or_404(ResumeItem, pk=item_id, resume=resume)
+    if item.item_type in ('experience', 'project'):    # только там, где есть описание
+        item.text_override = request.POST.get('text_override', '').strip()
+        item.save(update_fields=['text_override'])
+    return redirect('resume_editor', pk=resume.pk)
+
+
+@login_required
+@require_POST
 def set_template(request, pk):
     resume = get_object_or_404(Resume, pk=pk, user=request.user)
     template = request.POST.get('template')

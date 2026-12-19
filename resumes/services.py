@@ -75,6 +75,8 @@ def serialize(item, obj):
         end = obj.end_year or 'наст. время'
         data = {'institution': obj.institution, 'degree': obj.degree,
                 'years': f'{obj.start_year}–{end}'}
+    if item.text_override and 'description' in data:
+        data['description'] = item.text_override
     return data
 
 
