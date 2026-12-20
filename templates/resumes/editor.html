@@ -69,9 +69,10 @@
           {% endfor %}
         </div>
       {% endif %}
-    {% empty %}
-      <p class="muted">В профиле пока нет записей.</p>
     {% endfor %}
+    {% if not summary.total %}
+      <p class="muted">В профиле пока нет записей: <a href="{% url 'profile' %}">заполните профиль</a>, и они появятся здесь.</p>
+    {% endif %}
 
     <div class="hint hint--inline">Новые записи профиля появляются здесь скрытыми.</div>
   </section>
